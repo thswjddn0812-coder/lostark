@@ -1,82 +1,27 @@
-  import axios from 'axios';
+  
 import SearchForm from '@/components/SearchForm';
-
-interface Character {
-  ServerName: string;
-  CharacterName: string;
-  CharacterLevel: number;
-  CharacterClassName: string;
-  ItemAvgLevel: string;
-  ItemMaxLevel: string;
-  CharacterImage?: string; // Added for storing image URL
-}
-
-interface CharacterProfile {
-  CharacterImage: string | null;
-  CharacterName: string;
-  CharacterClassName: string;
-  ItemAvgLevel: string;
-  ItemMaxLevel: string;
-  ServerName: string;
-}
-
-const API_KEY =
-
-async function getCharacterData(characterName: string) {
-
-  try {
-    const response = await axios.get(
-      `https://developer-lostark.game.onstove.com/characters/${encodeURIComponent(characterName)}/siblings`,
-      {
-        headers: {
-          accept: 'application/json',
-          authorization: `bearer ${API_KEY}`,
-        },
-      }
-    );
-    return response.data;
-  } catch (error) {
-    console.error('데이터 호출 실패:', error);
-    return null;
-  }
-}
-
-async function getCharacterProfile(characterName: string) {
-  try {
-    const response = await axios.get(
-      `https://developer-lostark.game.onstove.com/armories/characters/${encodeURIComponent(characterName)}/profiles`,
-      {
-        headers: {
-          accept: 'application/json',
-          authorization: `bearer ${API_KEY}`,
-        },
-      }
-    );
-    return response.data;
-  } catch (error) {
-    console.error('프로필 호출 실패:', error);
-    return null;
-  }
-}
+import { lostArkApi } from '@/src/lib/api';
+import { CharacterSibling, CharacterProfile } from '@/src/info'; // Use shared types
+import Link from 'next/link';
 
 async function getAllCharactersData(characterName: string) {
   try {
-    const siblings = await getCharacterData(characterName);
+    const siblings = await lostArkApi.getSiblings(characterName);
     if (!siblings) return null;
 
     // Fetch profile for each sibling to get the image
     const detailedSiblings = await Promise.all(
-      siblings.map(async (char: Character) => {
-        const profile = await getCharacterProfile(char.CharacterName);
+      siblings.map(async (char: CharacterSibling) => { // Use correct type
+        const profile = await lostArkApi.getProfile(char.CharacterName);
         return {
           ...char,
           CharacterImage: profile?.CharacterImage || null,
+          CombatPower: profile?.CombatPower || '0',
         };
       })
     );
     
-    // Sort logic? Maybe main character first? For now keep API order or sort by level
-    // Sort logic: Sort by ItemAvgLevel descending, handle potential undefined values
+    // Sort logic: Sort by ItemAvgLevel descending
     return detailedSiblings.sort((a, b) => {
       const levelA = a.ItemAvgLevel || '0';
       const levelB = b.ItemAvgLevel || '0';
@@ -97,9 +42,9 @@ export default async function HomePage({
   const characterName = typeof name === 'string' ? name : '아스나남친';
   
   // Use new function to get data with images
-  const data: Character[] | null = await getAllCharactersData(characterName);
+  const data = await getAllCharactersData(characterName);
   
-  const profile: CharacterProfile | null = await getCharacterProfile(characterName);
+  const profile = await lostArkApi.getProfile(characterName);
 
   // Group data by ServerName
   const groupedData = data?.reduce((acc, char) => {
@@ -109,7 +54,7 @@ export default async function HomePage({
     }
     acc[server].push(char);
     return acc;
-  }, {} as Record<string, Character[]>);
+  }, {} as Record<string, typeof data>);
 
   // Get server names (sorted alphabetically)
   const serverNames = groupedData ? Object.keys(groupedData).sort() : [];
@@ -119,7 +64,7 @@ export default async function HomePage({
       <div className="max-w-7xl mx-auto">
         <header className="mb-12 text-center">
           <h1 className="text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-600">
-            Lost Ark Characters
+            Job Ark 
           </h1>
           <SearchForm />
           
@@ -179,9 +124,10 @@ export default async function HomePage({
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {groupedData[serverName].map((char, index) => (
-                    <div
+                    <Link
+                      href={`/character/${encodeURIComponent(char.CharacterName)}`}
                       key={index}
-                      className="group relative bg-slate-900 rounded-xl p-6 border border-slate-800 hover:border-amber-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/10 overflow-hidden"
+                      className="group relative bg-slate-900 rounded-xl p-6 border border-slate-800 hover:border-amber-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/10 overflow-hidden block"
                     >
                       <div className="absolute top-0 right-0 h-full w-full overflow-hidden opacity-20 group-hover:opacity-40 transition-opacity mask-image-gradient">
                         {char.CharacterImage ? (
@@ -217,34 +163,25 @@ export default async function HomePage({
 
                         <div className="grid grid-cols-2 gap-4 border-t border-slate-800 pt-4">
                           <div>
-                            <p className="text-xs text-slate-500 uppercase tracking-wider">Item Level</p>
+                            <p className="text-xs text-slate-500 uppercase tracking-wider">아이템 레벨</p>
                             <p className="text-lg font-semibold text-slate-200">
                               {(char.ItemAvgLevel || '0').replace(',', '')}
                             </p>
                           </div>
                           <div className="text-right">
-                            <p className="text-xs text-slate-500 uppercase tracking-wider">Combat Level</p>
+                            <p className="text-xs text-slate-500 uppercase tracking-wider">전투력</p>
                             <p className="text-lg font-semibold text-slate-200">
-                              Lv. {char.CharacterLevel}
+                               {/* @ts-ignore - CombatPower exists in runtime */}
+                               {char.CombatPower}
                             </p>
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
             ))}
-
-            <details className="group bg-slate-900/50 rounded-lg p-4 border border-slate-800">
-              <summary className="cursor-pointer text-slate-400 hover:text-amber-400 font-medium flex items-center justify-between">
-                <span>Raw Data View</span>
-                <span className="transform group-open:rotate-180 transition-transform">▼</span>
-              </summary>
-              <pre className="mt-4 p-4 bg-black/50 rounded text-xs text-slate-500 overflow-x-auto">
-                {JSON.stringify(data, null, 2)}
-              </pre>
-            </details>
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-20 bg-slate-900/50 rounded-2xl border border-red-900/30">

@@ -1,0 +1,73 @@
+{
+  "Element_000": {
+    "type": "NameTagBox",
+    "value": "<P ALIGN='CENTER'><FONT COLOR='#E3C7A1'>찬란한 구원자의 팔찌</FONT></P>"
+  },
+  "Element_001": {
+    "type": "ItemTitle",
+    "value": {
+      "bEquip": 0,
+      "itemIrochiCount": 0,
+      "leftStr0": "<FONT SIZE='12'><FONT COLOR='#E3C7A1'>고대 팔찌</FONT></FONT>",
+      "leftStr2": "<FONT SIZE='14'>아이템 티어 4</FONT>",
+      "qualityValue": -1,
+      "rightStr0": "<FONT SIZE='12'><FONT COLOR='#FFD200'>장착중</FONT></FONT>",
+      "slotData": {
+        "advBookIcon": 0,
+        "battleItemTypeIcon": 0,
+        "blackListIcon": 0,
+        "cardIcon": false,
+        "friendship": 0,
+        "iconGrade": 6,
+        "iconPath": "https://cdn-lostark.game.onstove.com/efui_iconatlas/acc/acc_327.png",
+        "imagePath": "",
+        "islandIcon": 0,
+        "petBorder": 0,
+        "rtString": "",
+        "seal": false,
+        "temporary": 0,
+        "town": 0,
+        "trash": 0
+      }
+    }
+  },
+  "Element_002": {
+    "type": "SingleTextBox",
+    "value": "<FONT SIZE='12'><FONT COLOR='#C24B46'>거래 제한 아이템 레벨</FONT> 1680<BR>캐릭터 귀속됨</FONT>"
+  },
+  "Element_003": {
+    "type": "MultiTextBox",
+    "value": "|<font color='#C24B46'>거래 불가</font>"
+  },
+  "Element_004": null,
+  "Element_005": {
+    "type": "ItemPartBox",
+    "value": {
+      "Element_000": "<FONT COLOR='#A9D0F5'>팔찌 효과</FONT>",
+      "Element_001": "<img src='emoticon_tooltip_bracelet_locked' vspace='-5'></img> 특화 <FONT COLOR='#91FE02'>+73</FONT><BR><img src='emoticon_tooltip_bracelet_locked' vspace='-5'></img> 치명 <FONT COLOR='#91FE02'>+79</FONT><BR><img src='emoticon_tooltip_bracelet_locked' vspace='-5'></img> 치명타 피해가 <FONT COLOR='#00B5FF'>6.8%</FONT> 증가한다.<BR>공격이 치명타로 적중 시 적에게 주는 피해가 <FONT COLOR='#99ff99'>1.5%</FONT> 증가한다.<BR><img src='emoticon_tooltip_bracelet_locked' vspace='-5'></img> 추가 피해가 <FONT COLOR='#CE43FC'>3%</FONT> 증가한다.<BR>악마 및 대악마 계열 피해량이 <FONT COLOR='#99ff99'>2.5%</FONT> 증가한다.<BR><img src='emoticon_tooltip_bracelet_changeable' width='20' height='20' vspace='-6'></img>적에게 주는 피해가 <FONT COLOR='#00B5FF'>2%</FONT> 증가하며, 무력화 상태의 적에게 주는 피해가 <FONT COLOR='#00B5FF'>4%</FONT> 증가한다."
+    }
+  },
+  "Element_006": {
+    "type": "SingleTextBox",
+    "value": "<FONT COLOR='#C24B46'>효과 부여 불가</FONT>"
+  },
+  "Element_007": {
+    "type": "ItemPartBox",
+    "value": {
+      "Element_000": "<FONT COLOR='#A9D0F5'>아크 패시브 포인트 효과</FONT>",
+      "Element_001": "도약 +18"
+    }
+  },
+  "Element_008": {
+    "type": "Progress",
+    "value": null
+  },
+  "Element_009": {
+    "type": "Progress",
+    "value": null
+  },
+  "Element_010": {
+    "type": "SingleTextBox",
+    "value": "<Font color='#5FD3F1'>[가디언 토벌] 스콜라키아</font><BR><Font color='#5FD3F1'>[카제로스 레이드] 1막 : 대지를 부수는 업화의 궤적 - 하드</font><BR><Font color='#5FD3F1'>[카제로스 레이드] 2막 : 부유하는 악몽의 진혼곡 - 하드</font><BR><Font color='#5FD3F1'>그 외에 획득처가 더 존재합니다.</FONT>"
+  }
+}

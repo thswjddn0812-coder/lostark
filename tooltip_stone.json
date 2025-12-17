@@ -1,0 +1,107 @@
+{
+  "Element_000": {
+    "type": "NameTagBox",
+    "value": "<P ALIGN='CENTER'><FONT COLOR='#E3C7A1'>위대한 비상의 돌</FONT></P>"
+  },
+  "Element_001": {
+    "type": "ItemTitle",
+    "value": {
+      "bEquip": 0,
+      "itemIrochiCount": 0,
+      "leftStr0": "<FONT SIZE='12'><FONT COLOR='#E3C7A1'>고대 어빌리티 스톤</FONT></FONT>",
+      "leftStr2": "<FONT SIZE='14'>아이템 티어 4</FONT>",
+      "qualityValue": -1,
+      "rightStr0": "<FONT SIZE='12'><FONT COLOR='#FFD200'>장착중</FONT></FONT>",
+      "slotData": {
+        "advBookIcon": 0,
+        "battleItemTypeIcon": 0,
+        "blackListIcon": 0,
+        "cardIcon": false,
+        "friendship": 0,
+        "iconGrade": 6,
+        "iconPath": "https://cdn-lostark.game.onstove.com/efui_iconatlas/ability/ability_246.png",
+        "imagePath": "",
+        "islandIcon": 0,
+        "petBorder": 0,
+        "rtString": "",
+        "seal": false,
+        "temporary": 0,
+        "town": 0,
+        "trash": 0
+      }
+    }
+  },
+  "Element_002": {
+    "type": "SingleTextBox",
+    "value": "<FONT SIZE='12'><FONT COLOR='#C24B46'>거래 제한 아이템 레벨</FONT> 1640<BR>캐릭터 귀속됨</FONT>"
+  },
+  "Element_003": {
+    "type": "MultiTextBox",
+    "value": "|<font color='#C24B46'>거래 불가</font>"
+  },
+  "Element_004": {
+    "type": "ItemPartBox",
+    "value": {
+      "Element_000": "<FONT COLOR='#A9D0F5'>기본 효과</FONT>",
+      "Element_001": "체력 +23481"
+    }
+  },
+  "Element_005": null,
+  "Element_006": {
+    "type": "ItemPartBox",
+    "value": {
+      "Element_000": "<FONT COLOR='#A9D0F5'>세공 단계 보너스</FONT>",
+      "Element_001": "체력 +3525"
+    }
+  },
+  "Element_007": {
+    "type": "IndentStringGroup",
+    "value": {
+      "Element_000": {
+        "contentStr": {
+          "Element_000": {
+            "bPoint": 0,
+            "contentStr": "<FONT COLOR='#FFFFFF'>[<FONT COLOR='#FFFFAC'>아드레날린</FONT>] <img src='emoticon_tooltip_ability_stone_symbol' width='11' height='14' vspace ='-2'></img>Lv.3</FONT><BR>",
+            "pointType": 2
+          },
+          "Element_001": {
+            "bPoint": 0,
+            "contentStr": "<FONT COLOR='#FFFFFF'>[<FONT COLOR='#FFFFAC'>저주받은 인형</FONT>] <img src='emoticon_tooltip_ability_stone_symbol' width='11' height='14' vspace ='-2'></img>Lv.2</FONT><BR>",
+            "pointType": 2
+          },
+          "Element_002": {
+            "bPoint": 0,
+            "contentStr": "<FONT COLOR='#FFFFFF'>[<FONT COLOR='#FE2E2E'>공격력 감소</FONT>] <img src='emoticon_tooltip_ability_stone_symbol' width='11' height='14' vspace ='-2'></img>Lv.0</FONT><BR>",
+            "pointType": 2
+          },
+          "Element_003": {
+            "bPoint": 0,
+            "contentStr": "[<FONT COLOR='#73DC04'>레벨 보너스</FONT>] <FONT COLOR='#FFFFFF'>기본 공격력 +1.50%<BR></FONT>",
+            "pointType": 2
+          }
+        },
+        "topStr": "<FONT SIZE='12' COLOR='#A9D0F5'>무작위 각인 효과</FONT>"
+      }
+    }
+  },
+  "Element_008": {
+    "type": "SingleTextBox",
+    "value": "<FONT COLOR='#E2C87A'><FONT SIZE='12'>푸른 기운과 붉은 기운이 희미하게 뒤섞여 신묘한 느낌이 난다. 자세히 보고 싶지만 더 만졌다가는 부서져 버릴 것 같다.<br><br><FONT COLOR='#FFFFAC'>어빌리티 스톤 세공사에게 세공 완료 후 장착 가능합니다.</FONT></FONT></FONT>"
+  },
+  "Element_009": {
+    "type": "SingleTextBox",
+    "value": "<FONT SIZE='12'><FONT COLOR='#C24B46'>판매불가</FONT></FONT>"
+  },
+  "Element_010": {
+    "type": "Progress",
+    "value": null
+  },
+  "Element_011": {
+    "type": "Progress",
+    "value": null
+  },
+  "Element_012": {
+    "type": "SingleTextBox",
+    "value": "<Font color='#5FD3F1'>[가디언 토벌] 4티어</font><BR><Font color='#5FD3F1'>[필드 보스] 쿠르잔 북부 - 세베크 아툰</font><BR><Font color='#5FD3F1'>[에픽 레이드] 폭풍의 지휘관, 베히모스</font><BR><Font color='#5FD3F1'>그 외에 획득처가 더 존재합니다.</FONT>"
+  }
+}
